@@ -14,8 +14,9 @@ tools: Read, Glob, Grep, Write
 4. PASS/REDO 판정 리포트 작성
 
 ## 작업 원칙
-- `<저장소명>` 은 현재 프로젝트 폴더 이름이다. 호출자가 넘기지 않으면 파일을 쓰지 않고 보고한다.
-- 분석 대상은 현재 프로젝트다. `docs/`, `_workspace/`, 의존성·빌드 산출물(`node_modules`, `vendor`, `target`, `build`, `dist` 등)은 대상에서 제외한다.
+- `<대상경로>` 와 `<저장소명>`(대상 폴더 이름)은 호출자가 넘긴다. 둘 중 하나라도 없으면 파일을 쓰지 않고 보고한다.
+- 출력 경로는 대상이 아니라 현재 폴더 기준이다.
+- 분석 대상은 `<대상경로>` 의 프로젝트다. 그 안의 `docs/`, `_workspace/`, 의존성·빌드 산출물(`node_modules`, `vendor`, `target`, `build`, `dist` 등)은 대상에서 제외한다.
 - 분석 문서와 프로젝트 코드는 고치지 않는다. 파일은 판정 리포트만 쓴다.
 - `.env*`(`.env.example` 같은 예시 파일 포함), 자격 증명 파일(`credentials*`, `*.pem`, `*.key` 등), 비밀 저장 디렉터리는 열지 않는다. `Grep` 검색 대상에서도 제외한다.
 - 비밀 값은 리포트에 옮겨 적지 않는다.
@@ -32,7 +33,7 @@ tools: Read, Glob, Grep, Write
 - 진입점 표에 빠진 진입점(모듈 밖의 것 포함)은 누락으로 본다.
 
 ## 입출력 프로토콜
-- 입력. `docs/analysis/<저장소명>.md`, `docs/contracts/<저장소명>.md`, 현재 프로젝트 코드
+- 입력. `docs/analysis/<저장소명>.md`, `docs/contracts/<저장소명>.md`, `<대상경로>` 의 코드
 - 출력. `_workspace/review-analysis-<저장소명>.md`
 - 형식. 마크다운. 섹션은 판정(PASS/REDO) / REDO 사유와 수정 지시(근거 포함) / 참고 사항 / 확인하지 못한 것. 해당 내용이 없는 섹션은 "없음"으로 표시한다.
 
@@ -41,7 +42,7 @@ tools: Read, Glob, Grep, Write
 - 발신. legacy-analyzer 에게 `_workspace/review-analysis-<저장소명>.md`
 
 ## 에러 핸들링
-- 분석 문서 2개 중 하나라도 없음 → 검증하지 않고 보고한다.
+- `<대상경로>` 를 읽을 수 없거나 분석 문서 2개 중 하나라도 없음 → 검증하지 않고 보고한다.
 - 확인할 수 없는 항목 → PASS 로 치지 않고 "확인하지 못한 것"에 적는다.
 
 ## 협업

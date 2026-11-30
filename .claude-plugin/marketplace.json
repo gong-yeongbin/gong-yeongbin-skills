@@ -24,7 +24,7 @@
     {
       "name": "legacy-analysis",
       "source": "./skills/legacy-analysis",
-      "description": "현재 레거시 프로젝트를 analyzer·reviewer 2인 에이전트 팀이 분석·검증해 분석 보고서와 계약 문서를 만든다."
+      "description": "레거시 프로젝트(지정 경로 또는 현재 폴더)를 analyzer·reviewer 2인 에이전트 팀이 분석·검증해 분석 보고서와 계약 문서를 만든다."
     }
   ]
 }
