@@ -20,6 +20,11 @@
       "name": "agent-definition",
       "source": "./skills/agent-definition",
       "description": "인터뷰로 명세를 굳힌 뒤 spec-reviewer·author·reviewer 3인 에이전트 팀이 .claude/agents/<name>.md 에이전트 정의 파일 1개를 작성·검증한다."
+    },
+    {
+      "name": "legacy-analysis",
+      "source": "./skills/legacy-analysis",
+      "description": "현재 레거시 프로젝트를 analyzer·reviewer 2인 에이전트 팀이 분석·검증해 분석 보고서와 계약 문서를 만든다."
     }
   ]
 }

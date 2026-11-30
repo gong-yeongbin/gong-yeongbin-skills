@@ -1,0 +1,27 @@
+---
+name: legacy-analysis
+description: "현재 레거시 프로젝트를 legacy-analyzer 로 분석하고 legacy-analysis-reviewer 로 검증한다. '레거시 분석', '프로젝트 파악', '계약 추출', '분석 검증까지' 요청 시 사용한다."
+---
+
+# Legacy Analysis
+
+메인 세션이 두 에이전트를 순차로 호출해 현재 프로젝트를 분석한다. 병렬로 호출하지 않는다.
+
+## Workflow
+1. 기존 결과 확인.
+   `docs/analysis/overview.md` 나 `docs/analysis/contracts.md` 가 있으면 덮어쓸지 사용자에게 묻는다. 거절하면 종료한다.
+2. 분석.
+   `legacy-analysis:legacy-analyzer` 를 Agent 도구로 호출한다. 프롬프트에
+   "첫 분석이다. `_workspace/` 의 이전 검증 리포트는 읽지 않는다" 를 적는다.
+   1단계에서 허락받았으면 덮어쓰기 지시도 적는다.
+   사용자가 중점 사항을 말했으면 함께 넘긴다.
+   출력 문서 2개가 생기지 않으면 에이전트의 보고를 전하고 종료한다.
+3. 검증.
+   `legacy-analysis:legacy-analysis-reviewer` 를 Agent 도구로 호출한다.
+   출력은 `_workspace/review-analysis.md`.
+   이번 호출에서 리포트를 쓰지 않았으면 PASS 로 보지 않고 종료한다. 이전 실행의 리포트가 남아 있을 수 있다.
+   - PASS. 4단계로.
+   - REDO. `legacy-analysis:legacy-analyzer` 를 다시 호출해 "검증 리포트를 반영해 출력 문서 2개를 고쳐 쓴다" 를 적고, 3단계를 반복한다.
+     **재분석은 최대 2회.** 2회 뒤에도 REDO 면 "자동 승인 한계 도달 – 수동 검토 권장" 경고와 남은 REDO 사유를 알리고 종료한다.
+4. 보고.
+   문서 2개와 검증 리포트의 경로, 판정, 재분석 횟수, "참고 사항", "확인하지 못한 것", 분석 보고서의 "미확인 사항" 을 알린다.
