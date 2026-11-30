@@ -31,6 +31,7 @@ Claude Code에서 마켓플레이스를 한 번 등록한다.
 | `commit-message` | 스테이지된 변경(`git diff --cached`)과 최근 커밋 로그를 바탕으로 Conventional Commits 형식의 한국어 커밋 메시지를 만든다. `commit-msg-author` 에이전트가 초안을 쓰고 `commit-msg-reviewer` 에이전트가 형식과 diff 일치를 검증하며, REDO 판정이면 최대 2회까지 다시 쓴다. 메시지만 제시하고 커밋은 하지 않는다. `/commit-message`로 호출한다. |
 | `agent-definition` | 사용자와 1문1답 인터뷰로 에이전트 명세(`_workspace/agent-spec.md`)를 굳힌 뒤, `agent-spec-reviewer`가 명세를 검증하고 `agent-def-author`가 `references/template.md` 규격(프론트매터 5필드, 본문 7섹션)으로 정의 파일 초안을 쓰며 `agent-def-reviewer`가 규격과 명세 일치를 검증한다. 각 검증은 REDO 판정이면 최대 3회까지 다시 한다. PASS면 `.claude/agents/<name>.md`로 저장한다. `/agent-definition`으로 호출한다. |
 | `legacy-analysis` | 지정한 경로(없으면 현재 폴더)의 레거시 프로젝트를 분석한다. 결과는 항상 현재 폴더에 쓴다. `legacy-analyzer` 에이전트가 `docs/analysis/<저장소명>.md`(분석 보고서)와 `docs/contracts/<저장소명>.md`(API, 데이터 저장소, 메시지·배치, 외부 연동)를 쓰고 `legacy-analysis-reviewer` 에이전트가 `파일:줄` 근거와 누락을 검증한다. REDO 판정이면 최대 3회까지 다시 분석한다. 코드는 고치지 않는다. `/legacy-analysis [경로]`로 호출한다. |
+| `project-setup` | 기존 프로젝트에는 있는 것은 두고 빠진 셋업만 추가한다. 비어 있는 폴더에는 백엔드(NestJS, Express, Fastify) + 웹 프론트엔드(Next.js, React+Vite, Nuxt, Vue+Vite, SvelteKit, 없음) 프로젝트를 만든다. 배포 단위, 저장소 구성, DB·ORM, 개발 도구, Docker Compose, 버전을 묻고 `setup-builder` 에이전트가 생성하며 `setup-reviewer` 에이전트가 선택값과 install·lint·build·test 를 검증하고 서버를 띄워 `/health` 와 첫 화면 응답을 확인한다. REDO 판정이면 최대 3회까지 다시 고친다. 대상 프로젝트에는 구성과 명령을 담은 `CLAUDE.md` 를 남긴다. git 초기화는 하지 않는다. `/project-setup [경로]`로 호출한다. |
 
 설치 예시.
 
@@ -39,4 +40,5 @@ Claude Code에서 마켓플레이스를 한 번 등록한다.
 /plugin install commit-message@gong-yeongbin-skills
 /plugin install agent-definition@gong-yeongbin-skills
 /plugin install legacy-analysis@gong-yeongbin-skills
+/plugin install project-setup@gong-yeongbin-skills
 ```

@@ -25,6 +25,11 @@
       "name": "legacy-analysis",
       "source": "./skills/legacy-analysis",
       "description": "레거시 프로젝트(지정 경로 또는 현재 폴더)를 analyzer·reviewer 2인 에이전트 팀이 분석·검증해 분석 보고서와 계약 문서를 만든다."
+    },
+    {
+      "name": "project-setup",
+      "source": "./skills/project-setup",
+      "description": "선택지와 버전을 물어 새 Node 백엔드(NestJS, Express, Fastify) + 웹 프론트엔드 프로젝트를 builder·reviewer 2인 에이전트 팀이 생성·검증한다. 기존 프로젝트에는 빠진 항목만 추가한다."
     }
   ]
 }
