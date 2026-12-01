@@ -5,6 +5,7 @@
     "email": "youngbin816@gmail.com"
   },
   "description": "직접 만든 Claude Code 스킬을 스킬별 플러그인으로 제공하고, 외부 플러그인도 함께 등록하는 개인 플러그인 허브.",
+  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"],
   "plugins": [
     {
       "name": "create-issues",
@@ -30,6 +31,12 @@
       "name": "project-setup",
       "source": "./skills/project-setup",
       "description": "선택지와 버전을 물어 새 Node 백엔드(NestJS, Express, Fastify) + 웹 프론트엔드 프로젝트를 builder·reviewer 2인 에이전트 팀이 생성·검증한다. 기존 프로젝트에는 빠진 항목만 추가한다."
+    },
+    {
+      "name": "task-list",
+      "source": "./skills/task-list",
+      "dependencies": [{ "name": "mattpocock-skills", "marketplace": "claude-plugins-official" }],
+      "description": "요구사항을 인터뷰로 확정하고 코드와 대조해 작업 리스트(범위·수정 파일)와 테스트 리스트를 author·reviewer 2인 에이전트 팀이 작성·검증한다. 코드는 고치지 않는다."
     }
   ]
 }
