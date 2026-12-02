@@ -22,12 +22,12 @@
     {
       "name": "agent-definition",
       "source": "./skills/agent-definition",
-      "description": "인터뷰로 명세를 굳힌 뒤 spec-reviewer·author·reviewer 3인 에이전트 팀이 에이전트 정의 파일 1개를 작성·검증한다."
+      "description": "인터뷰로 명세를 굳힌 뒤 spec-reviewer·author·reviewer 3인 에이전트 팀이 에이전트 정의 파일 1개를 작성·수정·검증한다."
     },
     {
       "name": "skill-definition",
       "source": "./skills/skill-definition",
-      "description": "인터뷰로 명세를 굳힌 뒤 spec-reviewer·author·reviewer 3인 에이전트 팀이 SKILL.md 1개를 작성·검증하고 플러그인이나 프로젝트 스킬로 등록한다."
+      "description": "인터뷰로 명세를 굳힌 뒤 spec-reviewer·author·reviewer 3인 에이전트 팀이 SKILL.md 1개를 작성·수정·검증하고 플러그인이나 프로젝트 스킬로 등록한다."
     },
     {
       "name": "legacy-analysis",

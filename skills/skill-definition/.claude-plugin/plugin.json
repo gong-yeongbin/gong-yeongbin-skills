@@ -1,4 +1,4 @@
 {
   "name": "skill-definition",
-  "description": "인터뷰로 명세를 굳히고 spec-reviewer·author·reviewer 3인 팀으로 SKILL.md 를 작성·검증·등록한다. '스킬 만들어줘', '스킬 정의', 'create a skill', 'skill definition' 요청 시 사용. 에이전트 정의는 agent-definition, 기존 스킬 평가·벤치마크는 skill-creator 를 쓴다."
+  "description": "인터뷰로 명세를 굳히고 spec-reviewer·author·reviewer 3인 팀으로 SKILL.md 를 작성·수정·검증·등록한다. '스킬 만들어줘', '스킬 수정', '스킬 정의', 'create a skill', 'edit a skill', 'skill definition' 요청 시 사용. 에이전트 정의는 agent-definition, 기존 스킬 평가·벤치마크는 skill-creator 를 쓴다."
 }
