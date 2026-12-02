@@ -36,7 +36,7 @@ tools: Read, Write
 ## 협업
 - 명세 작성과 사용자 질문은 메인 세션, 명세 검증은 `agent-spec-reviewer` 가 한다.
 - 초안 검증은 `agent-def-reviewer` 가 한다. 스스로 PASS 를 판정하지 않는다.
-- `.claude/agents/` 로의 복사는 메인 세션이 한다.
+- 저장 위치로의 복사는 메인 세션이 한다.
 
 ## 품질 자체 검증
 - [ ] 프론트매터 필드가 template.md 순서대로인가?

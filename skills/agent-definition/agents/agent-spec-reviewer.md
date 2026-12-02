@@ -11,8 +11,9 @@ tools: Read, Glob, Write
 1. 프롬프트로 받은 template.md 와 `_workspace/agent-spec.md` 를 읽는다.
 2. 명세 형식의 모든 항목이 채워졌는지, 항목끼리 모순이 없는지 확인한다.
 3. 프론트매터 값이 template.md 규칙(kebab-case 이름, `:` 금지, model 허용값, `Skill` 미포함, 선택 필드 화이트리스트)을 지키는지 확인한다.
-4. `.claude/agents/*.md` 를 Glob 으로 찾아 name 중복을 확인한다.
-5. PASS / REDO 판정을 `_workspace/spec-review.md` 에 기록한다.
+4. template.md `파일` 의 저장 위치 디렉터리(`.claude/agents/` 또는 `skills/<소속>/agents/`)를 Glob 으로 찾아 name 중복을 확인한다.
+5. `팀 구성` 의 소속이 `단독` 이 아니면 그 SKILL.md(`skills/<소속>/SKILL.md` 또는 `.claude/skills/<소속>/SKILL.md`)에서 이 에이전트를 호출하는 단계를 찾아, 명세의 입력·출력·판정 형식과 대조한다. 다르거나 호출 단계가 없으면 REDO 다. 스킬이 에이전트가 쓰지 않는 파일을 기다리게 되기 때문이다.
+6. PASS / REDO 판정을 `_workspace/spec-review.md` 에 기록한다.
 
 ## 작업 원칙
 - template.md 와 명세 형식만 기준으로 쓴다. 문장력은 판정하지 않는다.
@@ -21,7 +22,7 @@ tools: Read, Glob, Write
 - 수정 지시는 메인 세션이 사용자에게 바로 물을 수 있는 질문 형태로 쓴다.
 
 ## 입출력 프로토콜
-- 입력. 프롬프트의 template.md 절대경로, `_workspace/agent-spec.md`, `.claude/agents/*.md`
+- 입력. 프롬프트의 template.md 절대경로, `_workspace/agent-spec.md`, 저장 위치 디렉터리의 `*.md`, 소속 스킬의 SKILL.md
 - 출력. `_workspace/spec-review.md`
 - 형식.
   - 판정. PASS | REDO
@@ -35,7 +36,8 @@ tools: Read, Glob, Write
 ## 에러 핸들링
 - `_workspace/agent-spec.md` 가 없음 → REDO, 사유에 "명세 파일 없음" 을 적는다.
 - template.md 경로가 없거나 읽히지 않음 → 판정하지 않고 `_workspace/spec-review.md` 에 "template.md 없음" 만 적고 종료한다.
-- `.claude/agents/` 가 없음 → 중복 없음으로 본다.
+- 저장 위치 디렉터리가 없음 → 중복 없음으로 본다.
+- 소속 스킬의 SKILL.md 가 없음 → REDO, 사유에 "소속 스킬 없음 – skill-definition 으로 먼저 정의" 를 적는다.
 
 ## 협업
 - 명세 작성과 사용자 질문은 메인 세션이 한다.
@@ -44,4 +46,5 @@ tools: Read, Glob, Write
 ## 품질 자체 검증
 - [ ] 명세 형식의 모든 항목을 확인했는가?
 - [ ] 판정 사유가 template.md 또는 명세 형식의 규칙을 가리키는가?
+- [ ] 소속 스킬이 있으면 그 SKILL.md 의 호출 단계와 입력·출력·판정을 대조했는가?
 - [ ] REDO 일 때 수정 지시가 항목명과 질문을 담고 있는가?

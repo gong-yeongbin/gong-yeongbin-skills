@@ -1,6 +1,6 @@
 ---
 name: agent-definition
-description: "인터뷰로 명세를 굳히고 3인 팀으로 .claude/agents/<name>.md 에이전트 정의 파일을 작성·검증·저장한다. '에이전트 만들어줘', '서브에이전트 만들어줘', '에이전트 정의', 'create an agent', 'agent definition' 요청 시 사용. 스킬(SKILL.md)은 skill-definition 을 쓴다."
+description: "인터뷰로 명세를 굳히고 3인 팀으로 에이전트 정의 파일을 작성·검증·저장한다. '에이전트 만들어줘', '서브에이전트 만들어줘', '에이전트 정의', 'create an agent', 'agent definition' 요청 시 사용. 스킬(SKILL.md)은 skill-definition 을 쓴다."
 allowed-tools: Bash Read Write
 ---
 
@@ -29,7 +29,7 @@ allowed-tools: Bash Read Write
    - PASS. 5단계로 간다.
    - REDO. reviewer 수정 지시를 프롬프트에 포함해 author 를 재호출한다.
 5. 반영.
-   `_workspace/agent-draft.md` 를 사용자에게 제시하고 `.claude/agents/<name>.md` 로 복사한다.
+   `_workspace/agent-draft.md` 를 사용자에게 제시하고 template.md `파일` 의 저장 위치로 복사한다.
    같은 경로에 파일이 이미 있으면 덮어쓰기 전에 사용자 확인을 받는다.
 6. 루프 종료.
    2·4단계의 재호출은 각각 최대 3회다. 같은 지적이 반복되면 자동 루프로는 풀리지 않는 문제이기 때문이다.

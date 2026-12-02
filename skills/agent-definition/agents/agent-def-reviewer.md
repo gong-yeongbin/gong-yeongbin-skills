@@ -37,7 +37,7 @@ tools: Read, Write
 
 ## 협업
 - 명세 검증은 `agent-spec-reviewer`, 초안 작성과 수정은 `agent-def-author` 가 한다.
-- `.claude/agents/` 로의 복사는 메인 세션이 한다.
+- 저장 위치로의 복사는 메인 세션이 한다.
 
 ## 품질 자체 검증
 - [ ] template.md 의 파일·프론트매터·본문 규칙을 모두 확인했는가?
