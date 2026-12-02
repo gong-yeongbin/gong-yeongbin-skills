@@ -5,7 +5,9 @@
     "email": "youngbin816@gmail.com"
   },
   "description": "직접 만든 Claude Code 스킬을 스킬별 플러그인으로 제공하고, 외부 플러그인도 함께 등록하는 개인 플러그인 허브.",
-  "allowCrossMarketplaceDependenciesOn": ["claude-plugins-official"],
+  "allowCrossMarketplaceDependenciesOn": [
+    "claude-plugins-official"
+  ],
   "plugins": [
     {
       "name": "create-issues",
@@ -23,6 +25,11 @@
       "description": "인터뷰로 명세를 굳힌 뒤 spec-reviewer·author·reviewer 3인 에이전트 팀이 .claude/agents/<name>.md 에이전트 정의 파일 1개를 작성·검증한다."
     },
     {
+      "name": "skill-definition",
+      "source": "./skills/skill-definition",
+      "description": "인터뷰로 명세를 굳힌 뒤 spec-reviewer·author·reviewer 3인 에이전트 팀이 SKILL.md 1개를 작성·검증하고 플러그인이나 프로젝트 스킬로 등록한다."
+    },
+    {
       "name": "legacy-analysis",
       "source": "./skills/legacy-analysis",
       "description": "레거시 프로젝트(지정 경로 또는 현재 폴더)를 analyzer·reviewer 2인 에이전트 팀이 분석·검증해 분석 보고서와 계약 문서를 만든다."
@@ -35,7 +42,12 @@
     {
       "name": "task-list",
       "source": "./skills/task-list",
-      "dependencies": [{ "name": "mattpocock-skills", "marketplace": "claude-plugins-official" }],
+      "dependencies": [
+        {
+          "name": "mattpocock-skills",
+          "marketplace": "claude-plugins-official"
+        }
+      ],
       "description": "요구사항을 인터뷰로 확정하고 코드와 대조해 작업 리스트(범위·수정 파일)와 테스트 리스트를 author·reviewer 2인 에이전트 팀이 작성·검증한다. 코드는 고치지 않는다."
     }
   ]
