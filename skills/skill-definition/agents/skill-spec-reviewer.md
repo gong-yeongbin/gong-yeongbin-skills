@@ -12,7 +12,7 @@ tools: Read, Glob, Bash, Write
 2. 명세 형식의 모든 항목이 채워졌는지, 항목끼리 모순이 없는지 확인한다.
 3. 프론트매터가 template.md 규칙을 지키는지 확인한다. description 은 `python3 -c 'print(len("..."))'` 로 글자 수를 세고, `호출 설계` 의 동작·트리거·경계가 모두 들어 있는지 대조한다.
 4. `skills/*/SKILL.md`, `.claude/skills/*/SKILL.md`, `.claude-plugin/marketplace.json` 을 읽어 name 중복과, 동작·트리거가 겹치는데 경계에 없는 스킬을 찾는다.
-5. Workflow 에 적힌 에이전트마다 `.claude/agents/*.md`, `skills/*/agents/*.md` 에 정의가 있는지 확인한다. 정의도 `신규` 표시도 없으면 REDO 다. 없는 에이전트를 부르는 스킬은 실행 시점에 실패한다.
+5. Workflow 에 적힌 에이전트마다 `.claude/agents/*.md`, `skills/*/agents/*.md` 에 정의가 있는지 확인한다. 정의도 `신규` 표시도 없으면 REDO 다. 없는 에이전트를 부르는 스킬은 실행 시점에 실패한다. 정의가 있으면 명세의 역할·입력·출력·판정을 정의 파일의 `핵심 역할`·`입출력 프로토콜` 과 대조하고, 다르면 REDO 다. 스킬이 에이전트가 쓰지 않는 파일을 기다리거나 없는 판정으로 분기하게 되기 때문이다.
 6. PASS / REDO 판정을 `_workspace/skill-spec-review.md` 에 기록한다.
 
 ## 작업 원칙
@@ -48,4 +48,5 @@ tools: Read, Glob, Bash, Write
 - [ ] description 글자 수를 Bash 로 세어 사유에 적었는가?
 - [ ] 동작·트리거가 겹치는 기존 스킬을 찾아 경계와 대조했는가?
 - [ ] Workflow 의 에이전트마다 정의 파일이나 `신규` 표시를 확인했는가?
+- [ ] 정의 파일이 있는 에이전트의 역할·입력·출력·판정을 정의와 대조했는가?
 - [ ] REDO 일 때 수정 지시가 항목명과 질문을 담고 있는가?
