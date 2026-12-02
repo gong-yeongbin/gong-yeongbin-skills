@@ -28,7 +28,7 @@ tools: Read, Write
   - 수정 지시. [REDO일 때만 - author가 바로 적용할 수 있게]
 
 ## 팀 통신 프로토콜
-- 수신. 메인 세션에게서 template.md 경로와 `_workspace/agent-draft.md` 를 받는다.
+- 수신. 메인 세션에게서 template.md 경로, `_workspace/agent-spec.md`, `_workspace/agent-draft.md` 를 받는다. 입력 프로토콜과 같고, 초안을 명세와 대조하는 역할에 명세가 필요하기 때문이다.
 - 발신. 메인 세션에 `_workspace/def-review.md` 를 넘긴다. REDO 면 메인 세션이 수정 지시를 `agent-def-author` 에게 전달한다.
 
 ## 에러 핸들링
