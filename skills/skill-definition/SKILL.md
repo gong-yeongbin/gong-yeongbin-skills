@@ -5,7 +5,7 @@ allowed-tools: Bash Read Write
 ---
 
 # Skill Definition Skill
-메인 세션이 인터뷰로 명세를 만들고, 3인 팀을 순차로 호출해 `references/template.md` 규격의 `SKILL.md` 1개를 만든다. 스킬이 참조할 부속 파일과 에이전트는 만들지 않는다.
+메인 세션이 인터뷰로 명세를 만들고, 3인 팀을 순차로 호출해 `references/template.md` 규격의 `SKILL.md` 1개를 만든다. 스킬이 참조할 부속 파일은 만들지 않고, 에이전트는 6단계에서 `agent-definition` 으로 넘긴다.
 
 ## 준비
 - 이 스킬의 base directory 를 `<SKILL_DIR>` 라 한다. 서브에이전트는 이 경로를 모르므로 매 호출 프롬프트에 `<SKILL_DIR>/references/template.md` 절대경로를 넣는다.

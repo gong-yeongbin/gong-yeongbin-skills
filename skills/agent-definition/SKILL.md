@@ -46,6 +46,7 @@ allowed-tools: Bash Read Write
 5. 반영.
    `_workspace/agent-draft.md` 를 사용자에게 보여 주고 template.md `파일` 의 저장 위치로 복사한다.
    같은 경로에 파일이 이미 있으면 덮어쓰기 전에 사용자 확인을 받는다.
+   `skills/<소속>/agents/` 에 저장했으면 `claude plugin validate .` 를 실행한다. "No version specified" 경고는 의도된 것이므로 고치지 않는다.
 6. 보고.
    저장 경로, 신규 작성인지 수정인지, 2·4단계 판정, 재작업 횟수를 알린다.
 
