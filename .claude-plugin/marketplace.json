@@ -49,6 +49,11 @@
         }
       ],
       "description": "요구사항을 인터뷰로 확정하고 코드와 대조해 작업 리스트(범위·수정 파일)와 테스트 리스트를 author·reviewer 2인 에이전트 팀이 작성·검증한다. 코드는 고치지 않는다."
+    },
+    {
+      "name": "api-integration",
+      "source": "./skills/api-integration",
+      "description": "기존 백엔드 API를 프론트엔드 화면에 매핑·연동하고 검증한다"
     }
   ]
 }
