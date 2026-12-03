@@ -15,6 +15,7 @@ allowed-tools: Bash Read Write
 1. 인터뷰.
    `<SKILL_DIR>/references/interview.md` 규칙대로 사용자와 1문1답 인터뷰를 한다.
    결정 표를 보여 주고 사용자가 확인하면 같은 문서의 명세 형식으로 `_workspace/agent-spec.md` 를 쓴다.
+   쓰기 전에 지난 실행의 `_workspace/agent-spec.md`, `spec-review.md`, `agent-draft.md`, `def-review.md` 를 지운다. 남은 리포트가 있으면 이번 호출이 리포트를 쓰지 못해도 지난 PASS 로 읽히기 때문이다.
 2. 명세 검증.
    `agent-definition:agent-spec-reviewer` 를 호출한다.
    출력은 `_workspace/spec-review.md` 다.
