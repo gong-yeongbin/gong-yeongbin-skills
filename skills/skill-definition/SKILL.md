@@ -42,6 +42,7 @@ allowed-tools: Bash Read Write
    - 플러그인. `skills/<name>/SKILL.md`, `skills/<name>/.claude-plugin/plugin.json`(`name` 과 description 원문), `.claude-plugin/marketplace.json` 의 `plugins` 엔트리(명세의 마켓플레이스 설명). plugin.json 에 `version` 을 넣지 않는다. 넣으면 매번 직접 올려야 업데이트로 인식된다.
    - 프로젝트 스킬. `.claude/skills/<name>/SKILL.md`.
    같은 경로에 파일이나 엔트리가 이미 있으면 덮어쓰기 전에 확인받는다.
+   plugin.json 이나 marketplace.json 엔트리가 이미 있으면 description 만 바꾸고 다른 필드는 유지한다. `optionalDependencies`, `license`, `homepage`, `strict` 같은 필드는 명세에 없어 다시 쓰면 사라지기 때문이다.
    marketplace.json 을 고쳤으면 `python3 -m json.tool` 로 문법을 확인한다. 플러그인이면 `claude plugin validate .` 도 실행한다. "No version specified" 경고는 의도된 것이므로 고치지 않는다.
 6. 보고.
    만든 파일, 신규 작성인지 수정인지, 2·4단계 판정, 재작업 횟수를 알린다.
