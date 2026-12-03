@@ -33,7 +33,7 @@ tools: Read, Bash, Write
   - 수정 지시. [REDO일 때만 - 위치와 고칠 내용. author 가 바로 적용할 수 있게]
 
 ## 팀 통신 프로토콜
-- 수신. 메인 세션에게서 template.md 경로와 `_workspace/skill-draft.md` 를 받는다.
+- 수신. 메인 세션에게서 template.md 경로, `_workspace/skill-spec.md`, `_workspace/skill-draft.md` 를 받는다.
 - 발신. 메인 세션에 `_workspace/skill-def-review.md` 를 넘긴다. REDO 면 메인 세션이 수정 지시를 `skill-def-author` 에게 전달한다.
 
 ## 에러 핸들링
