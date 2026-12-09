@@ -1,0 +1,4 @@
+{
+  "name": "task-run",
+  "description": "task-list 가 만든 작업 리스트의 남은 작업을 구현·테스트하고 task-run-reviewer 로 검증한다. 커밋은 하지 않는다. '작업 리스트 구현', '작업 이어서 해줘', 'task run', 'implement tasks' 요청 시 사용. 작업 리스트가 없으면 task-list 를 먼저 쓴다."
+}
