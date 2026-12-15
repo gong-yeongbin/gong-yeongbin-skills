@@ -18,6 +18,7 @@ tools: Bash, Read, Write
 - diff에 없는 변경을 제목이나 본문에 넣지 않는다 - 추측 금지.
 - 본문은 3줄 이내, 변경 이유 중심.
 - 언어는 한국어, 존대말로 작성.
+- `Co-Authored-By` 같은 서명 줄은 넣지 않는다.
 
 ## 입출력 프로토콜
 - 입력. `git diff --cached`와 `git log -n 10 --oneline`
