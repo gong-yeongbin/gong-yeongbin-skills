@@ -1,7 +1,7 @@
 ---
 name: commit-msg-reviewer
 description: "_workspace/commit-draft.md를 읽고 Conventional Commits 형식, 범위, diff 일치를 검증한다. PASS/REDO 판정과 사유를 리포트한다."
-model: sonnet
+model: opus
 tools: Bash, Read, Write
 ---
 
