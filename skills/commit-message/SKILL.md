@@ -31,7 +31,7 @@ allowed-tools: Bash Read Write
    `git diff --cached --quiet` 를 실행한다.
    - exit code 1(변경 있음)이면 이미 스테이지된 변경을 그대로 쓰고 2단계로 넘어간다.
    - exit code 0(변경 없음)이면 이번 대화에서 수정한 파일을 묻지 않고 `git add -- <경로>...` 로 스테이지한다. `git add -A`, `git add .` 는 쓰지 않는다.
-   - `.env`, 키·인증 정보 파일처럼 비밀값이 들어 있을 만한 파일은 add 하지 않고 사용자에게 경고한다.
+   - `.env`, 키·인증 정보 파일처럼 비밀값이 들어 있을 만한 파일은 add 하지 않고 사용자에게 경고한다. 해당 파일은 파일 하나당 한 줄의 마크다운 리스트(`- <경로>`)로 쓴다.
    - 이번 대화에서 수정한 파일이 없으면 "먼저 `git add`" 안내 후 종료.
 2. author 호출.
    `commit-message:commit-msg-author` 에이전트를 Agent 도구로 호출.
@@ -40,7 +40,7 @@ allowed-tools: Bash Read Write
    `commit-message:commit-msg-reviewer` 에이전트를 Agent 도구로 호출.
    출력은 `_workspace/review-report.md`.
 4. 판정 분기.
-   - PASS. `_workspace/commit-draft.md` 내용을 사용자에게 제시하고 완료. 1단계에서 add 한 파일이 있으면 그 목록과 `git restore --staged <경로>` 로 뺄 수 있다는 안내를 함께 제시한다.
+   - PASS. `_workspace/commit-draft.md` 내용을 사용자에게 제시하고 완료. 1단계에서 add 한 파일이 있으면 그 목록과 `git restore --staged <경로>` 로 뺄 수 있다는 안내를 함께 제시한다. 목록은 파일 하나당 한 줄의 마크다운 리스트(`- <경로>`)로 쓴다.
    - REDO. reviewer 수정 지시를 프롬프트에 포함해 author 재호출 (최대 2회).
    - 메시지 끝에 `Co-Authored-By` 같은 서명 줄을 붙이지 않는다. 이 스킬의 메시지를 커밋에 쓸 때도 같다.
 5. 루프 종료.
