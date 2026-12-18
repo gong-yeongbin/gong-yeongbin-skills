@@ -8,13 +8,23 @@ allowed-tools: Bash Read Write
 2인 팀을 순차로 호출해 Conventional Commits 형식의 커밋 메시지를 생성한다.
 
 ## 서명 줄 설정
-커밋·PR 서명 줄(`Co-Authored-By`)을 끄는 전역 설정을 확인한다. Workflow 1단계 전에 한다.
-- `~/.claude/settings.json` 을 Read 로 읽는다.
-- `attribution` 키가 있으면 값과 상관없이 건너뛴다. 사용자가 이미 정한 값이다.
-- 파일이 없거나 `attribution` 키가 없으면 "커밋·PR 서명 줄이 기본으로 붙습니다. 전역 설정에 끄는 설정을 추가할까요?" 라고 묻는다.
-  - 승인하면 `"attribution": { "commit": "", "pr": "" }` 를 추가한다. 기존 내용은 그대로 보존하고, 파일이 없으면 새로 만든다.
-  - 거절하면 추가하지 않고 Workflow 로 넘어간다.
-- 파일이 올바른 JSON 이 아니면 건드리지 않고 사용자에게 알린다.
+커밋·PR 서명 줄(`Co-Authored-By`)을 끄는 설정을 확인한다. Workflow 1단계 전에 한다.
+설정 범위는 세 가지다.
+| 범위 | 파일 | 적용 대상 |
+|---|---|---|
+| 유저(전역) | `<설정 디렉터리>/settings.json` | 사용자의 모든 프로젝트 |
+| 프로젝트 | `<저장소 루트>/.claude/settings.json` | 이 저장소. git 에 커밋되어 팀원에게도 적용 |
+| 로컬 | `<저장소 루트>/.claude/settings.local.json` | 이 저장소의 본인만. git 에 올라가지 않음 |
+
+- 세 파일을 모두 Read 로 읽는다. 설정 디렉터리는 `CLAUDE_CONFIG_DIR` 환경변수 값이고, 비어 있으면 `~/.claude` 다. `echo "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"` 로 구한다. 저장소 루트는 `git rev-parse --show-toplevel` 로 구한다.
+- 어느 파일에든 `attribution` 키가 있으면 값과 상관없이 건너뛴다. 사용자가 이미 정한 값이다.
+- 세 파일 모두에 `attribution` 키가 없으면 이 플러그인이 설치된 범위를 찾는다. `enabledPlugins` 에 `commit-message@gong-yeongbin-skills` 키가 있는 파일이 설치된 범위다.
+  - 한 범위에서만 찾으면 "커밋·PR 서명 줄이 기본으로 붙습니다. 플러그인이 설치된 <범위> 설정에 끄는 설정을 추가할까요?" 라고 묻는다.
+  - 여러 범위에서 찾으면 찾은 범위만 선택지로 두고 "커밋·PR 서명 줄이 기본으로 붙습니다. 끄는 설정을 어느 범위에 추가할까요? (<찾은 범위들> / 추가 안 함)" 라고 묻는다.
+  - 한 곳에서도 찾지 못하면 `--plugin-dir` 등으로 불러온 경우다. 세 범위를 모두 선택지로 두고 같은 질문을 한다.
+- 승인하거나 범위를 고르면 그 파일에 `"attribution": { "commit": "", "pr": "" }` 를 추가한다. 기존 내용은 그대로 보존하고, 파일이 없으면 새로 만든다.
+- 거절하거나 "추가 안 함"을 고르면 추가하지 않고 Workflow 로 넘어간다.
+- 올바른 JSON 이 아닌 파일은 건드리지 않고 사용자에게 알린다. 그 파일이 추가 대상이면 추가하지 않는다.
 
 ## Workflow
 1. Precondition 체크.
