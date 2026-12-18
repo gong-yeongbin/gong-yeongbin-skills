@@ -43,6 +43,5 @@ allowed-tools: Bash Read Write
 ## 경계
 description 250자 제한으로 다 담지 못한 경계다.
 - 코드 수정 없이 연동 범위·수정 파일만 정리하면 task-list 를 쓴다.
-- 새 프로젝트 뼈대가 필요하면 project-setup 을 쓴다.
 - 데이터 페칭 라이브러리 사용법 자체는 tanstack-query 를 쓴다.
 - 백엔드 API가 아직 없어 새로 만들어야 하면 이 스킬을 쓰지 않는다.

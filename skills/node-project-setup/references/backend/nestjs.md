@@ -11,3 +11,7 @@
 
 ## MSA 통신
 `@nestjs/microservices` 를 쓴다. HTTP 선택 시에는 HTTP 클라이언트를 쓴다.
+
+## 추가 패턴
+- CQRS·이벤트 드리븐: `@nestjs/cqrs` 를 설치하고 `CqrsModule` 을 루트 모듈에 연결한다. `CommandBus`, `QueryBus`, `EventBus` 를 쓴다.
+- 이벤트 소싱: `EventStore` 는 provider 로 등록하고 인메모리 구현을 기본으로 바인딩한다.
