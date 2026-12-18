@@ -68,7 +68,3 @@ GitHub 원격 기준 설치는 push된 상태만 반영하므로, 커밋 전 검
 - 커밋 메시지는 한국어이며 Conventional Commits 접두사(`feat:`, `refactor:` 등)를 쓴다.
 - SKILL.md 본문 등 문서는 한국어로 작성한다. 단 외부에서 원문 그대로 가져온 파일은 원문을 유지한다. marketplace.json 엔트리의 `description`은 한국어 한 줄이다. plugin.json의 `description`은 스킬 플러그인이면 SKILL.md frontmatter 원문을 따르고, 훅 플러그인이면 한국어 한 줄로 쓴다.
 - 외부 스킬·플러그인은 출처와 라이선스를 README 표에 표기한다.
-
-## 절대 규칙
-
-- **git 명령어 실행 금지.** `git commit`, `git add`, `git push` 같은 변경 명령뿐 아니라 `git status`, `git log` 같은 조회성 명령도 포함한다. 버전 관리는 사용자가 직접 수행한다.
