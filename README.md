@@ -47,3 +47,15 @@ Claude Code에서 마켓플레이스를 한 번 등록한다.
 /plugin install task-list@gong-yeongbin-skills
 /plugin install weekly-report@gong-yeongbin-skills
 ```
+
+## 등록된 외부 플러그인
+
+다른 저장소의 플러그인을 이 마켓플레이스에서도 설치할 수 있게 등록한 목록이다. 파일은 이 저장소에 복사하지 않고, 설치할 때 원 저장소에서 받는다.
+
+| 플러그인 | 설명 | 출처 | 라이선스 |
+| --- | --- | --- | --- |
+| `vulnwatch` | JS 프로젝트의 악성·취약 패키지를 세션 시작과 `package.json`·lock 파일 변경 때 검사해 경고한다. 설치는 막지 않는다. 설치 후 `/vulnwatch:login`으로 Google 로그인을 한 번 한다. Node 24 이상이 필요하다. | [gong-yeongbin/vulnwatch](https://github.com/gong-yeongbin/vulnwatch) (`apps/plugin`) | MIT |
+
+```
+/plugin install vulnwatch@gong-yeongbin-skills
+```

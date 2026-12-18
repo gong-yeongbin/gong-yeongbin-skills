@@ -28,15 +28,17 @@ skills/<플러그인명>/...                         # LICENSE, guidelines.md �
 
 ## 외부 플러그인 등록하기
 
-다른 저장소의 플러그인을 이 마켓플레이스에 노출하려면 `.claude-plugin/marketplace.json`의 `plugins` 배열에 엔트리만 추가하면 된다. `source`는 세 가지 형식을 지원한다.
+다른 저장소의 플러그인을 이 마켓플레이스에 노출하려면 `.claude-plugin/marketplace.json`의 `plugins` 배열에 엔트리만 추가하면 된다. `source`는 네 가지 형식을 지원한다.
 
 ```json
 { "name": "<이름>", "source": { "source": "url", "url": "https://github.com/owner/repo.git" } }
 { "name": "<이름>", "source": { "source": "github", "repo": "owner/repo" } }
 { "name": "<이름>", "source": { "source": "npm", "package": "@org/plugin" } }
+{ "name": "<이름>", "source": { "source": "git-subdir", "url": "https://github.com/owner/repo.git", "path": "apps/plugin" } }
 ```
 
 - **`url`(HTTPS) 형식을 기본으로 쓴다.** `github` 형식은 SSH로 clone을 시도해서 GitHub SSH 키가 없는 환경에서 설치가 실패하는 것을 확인했다(2026-07-23). 공개 저장소는 HTTPS면 인증 없이 받는다.
+- 모노레포처럼 플러그인이 저장소 루트가 아닌 하위 폴더에 있으면 `git-subdir` 형식을 쓴다. `path`에 플러그인 폴더(`.claude-plugin/plugin.json`이 있는 곳)를 적으면 그 폴더만 받는다. `url`은 `owner/repo` 줄임 표기 대신 HTTPS 주소를 그대로 적는다. 브랜치·커밋 고정이 필요하면 `ref`나 `sha`를 더한다(예: vulnwatch의 `apps/plugin`).
 - 대상 저장소가 플러그인 형태(`.claude-plugin/plugin.json` 보유)인지 먼저 확인한다. 매니페스트가 없는 저장소는 엔트리에 `strict: false`가 필요하다.
 - 외부 플러그인은 파일을 이 저장소로 복사하지 않으므로 LICENSE 동봉 의무가 없다. README의 "등록된 외부 플러그인" 표에 출처를 표기한다.
 
