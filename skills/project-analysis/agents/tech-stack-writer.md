@@ -44,7 +44,7 @@ tools: Read, Glob, Grep, Write, Edit
 
 ## 협업
 - project-analysis 팀 소속이다.
-- API 명세서는 api-spec-writer, DB 스키마는 db-schema-writer, 분석 보고서와 계약 문서는 project-analyzer 가 쓴다. 이 에이전트는 그 문서를 쓰지 않는다.
+- API 명세서는 api-spec-writer, DB 스키마는 db-schema-writer, 분석 보고서는 project-analyzer 가 쓴다. 이 에이전트는 그 문서를 쓰지 않는다.
 - 근거 검증은 tech-stack-reviewer 에게 넘긴다.
 - 코드 작성, 코드 수정, 설계 결정은 하지 않는다.
 

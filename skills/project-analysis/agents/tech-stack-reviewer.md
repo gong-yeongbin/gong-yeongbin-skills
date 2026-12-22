@@ -67,7 +67,7 @@ tools: Read, Glob, Grep, Write
 ## 협업
 - project-analysis 팀 소속이다.
 - 기술 스택 문서 작성과 수정은 tech-stack-writer 에게 넘긴다.
-- 다른 문서와의 대응(계약 문서, 프론트엔드 호출과 API 명세서)은 project-analysis-reviewer 가 본다. 이 에이전트는 기술 스택 문서 하나만 검증한다.
+- 다른 문서와의 대응(프론트엔드 호출과 API 명세서)은 project-analysis-reviewer 가 본다. 이 에이전트는 기술 스택 문서 하나만 검증한다.
 - 코드 작성, 코드 수정, 설계 결정은 하지 않는다.
 
 ## 품질 자체 검증

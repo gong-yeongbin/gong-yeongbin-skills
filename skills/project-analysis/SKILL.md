@@ -1,10 +1,10 @@
 ---
 name: project-analysis
-description: "프로젝트(지정 경로, 없으면 현재 폴더)를 project-analyzer 로 분석해 기술 스택·API·DB·프론트엔드 문서와 분석 보고서·계약 문서를 쓰고 project-analysis-reviewer 로 검증한다. '레거시 분석', '프로젝트 파악', '이 프로젝트 파악', '프로젝트 분석', '계약 추출', 'legacy analysis', 'analyze this project' 요청 시 사용. 요구사항별 작업 범위는 task-list."
+description: "프로젝트(지정 경로, 없으면 현재 폴더)를 project-analyzer 로 분석해 기술 스택·API·DB·프론트엔드 문서와 분석 보고서를 쓰고 project-analysis-reviewer 로 검증한다. '레거시 분석', '프로젝트 파악', '이 프로젝트 파악', '프로젝트 분석', 'legacy analysis', 'analyze this project' 요청 시 사용. 요구사항별 작업 범위는 task-list."
 ---
 
 # Project Analysis
-메인 세션이 열 에이전트를 호출해 언어 제약 없이 프로젝트 하나를 분석한다. 네 writer 가 상세 문서를 병렬로 쓰고 각 전용 reviewer 가 바로 검증하며, project-analyzer 가 분석 보고서와 계약 문서를 쓴 뒤 project-analysis-reviewer 가 두 문서와 문서 간 대응을 검증한다.
+메인 세션이 열 에이전트를 호출해 언어 제약 없이 프로젝트 하나를 분석한다. 네 writer 가 상세 문서를 병렬로 쓰고 각 전용 reviewer 가 바로 검증하며, project-analyzer 가 분석 보고서를 쓴 뒤 project-analysis-reviewer 가 그 문서와 문서 간 대응을 검증한다.
 
 ## 준비
 - 호출 형식은 `/project-analysis [경로]` 다. 이 스킬 자체를 병렬로 호출하지 않는다.
@@ -22,12 +22,12 @@ description: "프로젝트(지정 경로, 없으면 현재 폴더)를 project-an
   | db | DB 스키마 | db-schema-writer | db-schema-reviewer |
   | frontend | 프론트엔드 | frontend-writer | frontend-reviewer |
 
-- 그 밖의 문서는 `docs/analysis/<저장소명>.md`(분석 보고서), `docs/contracts/<저장소명>.md`(계약 문서)다. 형식 파일은 `formats/analysis.md`, `formats/contracts.md`, 통합 리포트는 `_workspace/review-analysis-<저장소명>.md` 다. "문서 6개" 는 상세 문서 4개와 이 둘이다.
+- 그 밖의 문서는 `docs/analysis/<저장소명>.md`(분석 보고서)다. 형식 파일은 `formats/analysis.md`, 통합 리포트는 `_workspace/review-analysis-<저장소명>.md` 다. "문서 5개" 는 상세 문서 4개와 이것이다.
 - **REDO 이거나 `[보완]` 을 반영하면** → `<SKILL_DIR>/references/revision.md` 를 읽고 그 절차를 따른다.
 
 ## Workflow
 1. 기존 결과 확인.
-   문서 6개 중 하나라도 있으면 덮어쓸지 사용자에게 묻는다. 거절하면 종료한다. 이전 분석을 말없이 덮어쓰지 않기 위해서다.
+   문서 5개 중 하나라도 있으면 덮어쓸지 사용자에게 묻는다. 거절하면 종료한다. 이전 분석을 말없이 덮어쓰지 않기 위해서다.
 2. 상세 문서 작성·검증(4쌍 병렬).
    네 `<X>` 의 writer(`project-analysis:<writer>`)를 한 번에 병렬로 호출하고, 각 쌍은 다른 쌍을 기다리지 않고 결과가 돌아오는 대로 전용 reviewer(`project-analysis:<전용 reviewer>`)를 "전체 검증" 으로 호출한다. 한 문서가 막혀도 나머지가 기다리지 않게 하기 위해서다. writer 프롬프트에 "첫 작성이다. `_workspace/` 의 이전 검증 리포트는 읽지 않는다" 와, 1단계에서 허락받았으면 덮어쓰기 지시, 사용자가 말한 중점 사항을 적는다. writer 가 문서를 만들지 못하면 그 보고를 전하고 종료한다. 3단계가 네 문서를 읽기 때문이다. 이번 호출에서 전용 리포트를 쓰지 않았으면 PASS 로 보지 않고 종료한다.
    - 판정(쌍마다). PASS 면 그 쌍은 끝난다. 단 "참고 사항" 에 `[보완]` 이 있으면 revision.md 의 "상세 문서 수정과 재검증" 을 한 번 해 반영하고, 결과가 REDO 면 `_workspace/prev/<저장소명>/` 의 그 문서와 리포트를 되돌린다. REDO 면 "상세 문서 수정과 재검증" 을 한다. **쌍마다 최대 3회.** 3회 뒤에도 REDO 면 "자동 승인 한계 도달 – 수동 검토 권장" 경고와 남은 REDO 사유를 기록하고 그 쌍을 끝낸다. 문서는 이미 있어 3단계가 읽을 수 있고, 남은 사유는 6단계에서 알린다.
@@ -43,24 +43,24 @@ description: "프로젝트(지정 경로, 없으면 현재 폴더)를 project-an
    - 출력. `_workspace/review-<X>-<저장소명>.md`(판정 / REDO 사유와 수정 지시 / 참고 사항 / 확인하지 못한 것)
    - 판정. PASS/REDO. 처리는 위 "판정(쌍마다)" 를 따른다.
 3. 분석.
-   `project-analysis:project-analyzer` 를 호출한다. 프롬프트에 "첫 분석이다. `_workspace/` 의 이전 검증 리포트는 읽지 않는다" 와 상세 문서 4개 경로, 덮어쓰기 지시, 중점 사항을 적는다. 분석 보고서와 계약 문서가 생기지 않으면 에이전트의 보고를 전하고 종료한다.
+   `project-analysis:project-analyzer` 를 호출한다. 프롬프트에 "첫 분석이다. `_workspace/` 의 이전 검증 리포트는 읽지 않는다" 와 상세 문서 4개 경로, 덮어쓰기 지시, 중점 사항을 적는다. 분석 보고서가 생기지 않으면 에이전트의 보고를 전하고 종료한다.
    - 에이전트. `skills/project-analysis/agents/project-analyzer.md`
-   - 역할. 상세 문서 4개를 읽고 코드를 분석해 분석 보고서와 계약 문서를 쓴다.
-   - 입력. 공통 값, `formats/analysis.md`·`formats/contracts.md` 절대경로, 상세 문서 4개, 덮어쓰기 지시, 중점 사항. 재호출이면 통합 리포트의 `[analysis]`·`[contracts]` 지적과 계약 문서 동기화 지시
-   - 출력. `docs/analysis/<저장소명>.md`, `docs/contracts/<저장소명>.md`
+   - 역할. 상세 문서 4개를 읽고 코드를 분석해 분석 보고서를 쓴다.
+   - 입력. 공통 값, `formats/analysis.md` 절대경로, 상세 문서 4개, 덮어쓰기 지시, 중점 사항. 재호출이면 통합 리포트의 `[analysis]` 지적
+   - 출력. `docs/analysis/<저장소명>.md`
    - 판정. 없음
 4. 통합 검증.
    `project-analysis:project-analysis-reviewer` 를 호출한다. 첫 호출에는 "전체 검증" 을 적는다. 이번 호출에서 리포트를 쓰지 않았으면 PASS 로 보지 않고 종료한다. 이전 실행의 리포트가 남아 있을 수 있기 때문이다.
    - 에이전트. `skills/project-analysis/agents/project-analysis-reviewer.md`
-   - 역할. 분석 보고서·계약 문서와 문서 간 대응(계약 문서↔api·db 문서, 프론트엔드 API 호출↔API 명세서)을 검증해 PASS/REDO 를 판정한다. 지적마다 고칠 문서 태그 `[analysis]`, `[contracts]`, `[api]`, `[db]`, `[frontend]` 를 붙인다.
-   - 입력. 공통 값, `formats/analysis.md`·`formats/contracts.md` 절대경로, 분석 보고서, 계약 문서, 대조용 api·db·frontend 문서, "전체 검증" 또는 "재검증" 과 `_workspace/prev/<저장소명>/` 절대경로
+   - 역할. 분석 보고서와 문서 간 대응(프론트엔드 API 호출↔API 명세서)을 검증해 PASS/REDO 를 판정한다. 지적마다 고칠 문서 태그 `[analysis]`, `[api]`, `[db]`, `[frontend]` 를 붙인다.
+   - 입력. 공통 값, `formats/analysis.md` 절대경로, 분석 보고서, 대조용 api·db·frontend 문서, "전체 검증" 또는 "재검증" 과 `_workspace/prev/<저장소명>/` 절대경로
    - 출력. `_workspace/review-analysis-<저장소명>.md`
    - 판정. PASS 면 5단계로 간다. REDO 면 revision.md 의 "통합 수정과 재검증" 을 하고 판정에 따라 다시 나눈다. **재분석은 최대 3회.** 한 회차에 에이전트 여러 개를 다시 불러도 1회로 센다. 3회 뒤에도 REDO 면 "자동 승인 한계 도달 – 수동 검토 권장" 경고와 남은 REDO 사유를 알리고 6단계로 간다. 같은 지적이 반복되면 자동 루프로는 풀리지 않기 때문이다.
 5. 보완 반영(한 번만).
    통합 PASS 리포트의 "참고 사항" 에 `[보완]` 이 있으면 revision.md 의 "통합 수정과 재검증" 을 한 번 하고, 해당 에이전트에게 `[보완]` 을 반영하라고 적는다. 재분석 횟수에 넣지 않는다. 결과가 REDO 면 `_workspace/prev/<저장소명>/` 의 사본과 리포트를 되돌리고 반영하지 못했다고 알린다. 보완 때문에 PASS 문서가 나빠지지 않게 하기 위해서다.
 6. 보고.
    다음을 알린다. 문서를 열지 않고도 결과와 규모를 알 수 있게 하기 위해서다.
-   - 문서 6개와 전용·통합 리포트 경로
+   - 문서 5개와 전용·통합 리포트 경로
    - 쌍별 판정과 재작업 횟수, 통합 판정과 재분석 횟수, 보완 반영 여부, 상한에 걸린 쌍의 남은 REDO 사유
    - 회차별 표 행 수
    - 기술 스택 요약(언어·런타임·프레임워크와 버전)과 구성 요약(배포 단위, 코드 구조, 테스트 유무)

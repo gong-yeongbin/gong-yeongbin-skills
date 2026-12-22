@@ -27,7 +27,7 @@
     {
       "name": "project-analysis",
       "source": "./skills/project-analysis",
-      "description": "프로젝트(지정 경로 또는 현재 폴더)를 writer·reviewer·analyzer 10인 에이전트 팀이 분석·검증해 기술 스택·API 명세서·DB 스키마·프론트엔드·분석 보고서·계약 문서를 만든다."
+      "description": "프로젝트(지정 경로 또는 현재 폴더)를 writer·reviewer·analyzer 10인 에이전트 팀이 분석·검증해 기술 스택·API 명세서·DB 스키마·프론트엔드·분석 보고서를 만든다."
     },
     {
       "name": "node-project-setup",

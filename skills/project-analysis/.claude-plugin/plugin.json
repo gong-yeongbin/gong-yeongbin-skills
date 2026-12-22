@@ -1,4 +1,4 @@
 {
   "name": "project-analysis",
-  "description": "프로젝트(지정 경로, 없으면 현재 폴더)를 project-analyzer 로 분석해 기술 스택·API·DB·프론트엔드 문서와 분석 보고서·계약 문서를 쓰고 project-analysis-reviewer 로 검증한다. '레거시 분석', '프로젝트 파악', '이 프로젝트 파악', '프로젝트 분석', '계약 추출', 'legacy analysis', 'analyze this project' 요청 시 사용. 요구사항별 작업 범위는 task-list."
+  "description": "프로젝트(지정 경로, 없으면 현재 폴더)를 project-analyzer 로 분석해 기술 스택·API·DB·프론트엔드 문서와 분석 보고서를 쓰고 project-analysis-reviewer 로 검증한다. '레거시 분석', '프로젝트 파악', '이 프로젝트 파악', '프로젝트 분석', 'legacy analysis', 'analyze this project' 요청 시 사용. 요구사항별 작업 범위는 task-list."
 }
