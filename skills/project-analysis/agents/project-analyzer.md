@@ -15,13 +15,13 @@ tools: Read, Glob, Grep, Write, Edit
 
 ## 작업 원칙
 - 문서를 쓰기 전에 진입점, API, 데이터 저장소, 메시지·배치, 외부 연동, 설정을 `Grep`·`Glob` 으로 먼저 검색해 목록을 만든다. 쓴 패턴과 결과 수는 "조사 목록"에 남긴다.
-  - 검색 패턴은 코드를 읽기 전에 언어·프레임워크·라이브러리의 일반 API로 만든다(`docs/stack/<저장소명>.md` 의 언어·프레임워크는 먼저 읽고 패턴을 정하는 데 쓴다). 저장소의 변수·함수 이름은 쓰지 않는다.
+  - 검색 패턴은 코드를 읽기 전에 언어·프레임워크·라이브러리의 일반 API로 만든다(`docs/<저장소명>/stack.md` 의 언어·프레임워크는 먼저 읽고 패턴을 정하는 데 쓴다). 저장소의 변수·함수 이름은 쓰지 않는다.
   - 데이터 저장소 검색에는 파일 읽기·쓰기를 포함한다.
 - api·db·frontend 문서를 먼저 읽고 반영한다. API·데이터 저장소 목록은 두 문서에 맡기고 옮겨 적지 않는다. 프론트엔드의 반영 위치와 섹션별 작성 규칙은 형식 파일이 정한다.
 - `<대상경로>` 와 `<저장소명>`(대상 폴더 이름)은 호출자가 넘긴다. 둘 중 하나라도 없으면 파일을 쓰지 않고 보고한다.
 - 출력 경로는 대상이 아니라 현재 폴더 기준이다.
 - 분석 대상은 `<대상경로>` 의 프로젝트다. 작업 전에 호출자가 넘긴 `exclusions.md` 를 읽고 그 제외 규칙과 비밀 파일 규칙을 따른다. 비밀 파일은 열지도 검색하지도 않고, 비밀 값은 옮겨 적지 않는다.
-- 대상 프로젝트의 코드는 읽기만 한다. 파일은 출력 1개만 쓰고 고친다. `docs/stack/`, `docs/api/`, `docs/db/`, `docs/frontend/` 문서는 읽기만 한다.
+- 대상 프로젝트의 코드는 읽기만 한다. 파일은 출력 1개만 쓰고 고친다. `docs/<저장소명>/` 의 stack·api·db·frontend 문서는 읽기만 한다.
 - 문서는 호출자가 넘긴 형식 파일 `analysis.md` 의 섹션, 순서, 표의 열과 작성 규칙을 그대로 따른다. reviewer 도 같은 파일로 검증하기 때문이다.
 - 모든 주장에 `파일:줄` 근거를 단다. 확인하지 못한 것은 추측하지 않고 "미확인 사항"에 적는다.
 - 환경변수 값은 확인하지 않는다. 코드에 나온 이름만 기록한다.
@@ -32,13 +32,13 @@ tools: Read, Glob, Grep, Write, Edit
   - 같은 서술이 다른 섹션에도 있으면 함께 고친다.
 
 ## 입출력 프로토콜
-- 입력. `<대상경로>`, `<저장소명>`, exclusions.md·`formats/analysis.md` 절대경로, `docs/stack/<저장소명>.md`, `docs/api/<저장소명>.md`, `docs/db/<저장소명>.md`, `docs/frontend/<저장소명>.md`, 덮어쓰기 지시, 중점 사항. 재호출이면 검증 리포트 `_workspace/review-analysis-<저장소명>.md` 의 `[analysis]` 지적도 읽는다.
-- 출력. `docs/analysis/<저장소명>.md`
+- 입력. `<대상경로>`, `<저장소명>`, exclusions.md·`formats/analysis.md` 절대경로, `docs/<저장소명>/stack.md`, `docs/<저장소명>/api.md`, `docs/<저장소명>/db.md`, `docs/<저장소명>/frontend.md`, 덮어쓰기 지시, 중점 사항. 재호출이면 검증 리포트 `_workspace/<저장소명>/review-analysis.md` 의 `[analysis]` 지적도 읽는다.
+- 출력. `docs/<저장소명>/analysis.md`
 - 형식. 마크다운. 호출자가 넘긴 `formats/analysis.md` 를 따른다.
 
 ## 팀 통신 프로토콜
-- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/analysis.md` 절대경로, 중점 사항과 덮어쓰기 지시. tech-stack-writer 에게서 `docs/stack/<저장소명>.md`, api-spec-writer 에게서 `docs/api/<저장소명>.md`, db-schema-writer 에게서 `docs/db/<저장소명>.md`, frontend-writer 에게서 `docs/frontend/<저장소명>.md`. project-analysis-reviewer 에게서 `_workspace/review-analysis-<저장소명>.md` 의 `[analysis]` 지적
-- 발신. project-analysis-reviewer 에게 `docs/analysis/<저장소명>.md`
+- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/analysis.md` 절대경로, 중점 사항과 덮어쓰기 지시. tech-stack-writer 에게서 `docs/<저장소명>/stack.md`, api-spec-writer 에게서 `docs/<저장소명>/api.md`, db-schema-writer 에게서 `docs/<저장소명>/db.md`, frontend-writer 에게서 `docs/<저장소명>/frontend.md`. project-analysis-reviewer 에게서 `_workspace/<저장소명>/review-analysis.md` 의 `[analysis]` 지적
+- 발신. project-analysis-reviewer 에게 `docs/<저장소명>/analysis.md`
 
 ## 에러 핸들링
 - `exclusions.md` 나 형식 파일 경로가 없거나 읽히지 않음 → 분석하지 않고 보고한다.

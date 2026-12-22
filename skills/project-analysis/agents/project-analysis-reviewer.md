@@ -56,13 +56,13 @@ tools: Read, Glob, Grep, Write
   - 새 리포트의 "참고 사항"에는 이전 리포트의 `[보완]` 과 참고 항목 중 아직 반영되지 않은 것을 빠짐없이 옮겨 적는다. 리포트는 덮어써지므로 옮기지 않으면 사라진다.
 
 ## 입출력 프로토콜
-- 입력. `docs/analysis/<저장소명>.md`, 대조용 `docs/api/<저장소명>.md`·`docs/db/<저장소명>.md`·`docs/frontend/<저장소명>.md`, exclusions.md·`formats/analysis.md`, `<대상경로>` 의 코드. 재검증이면 `_workspace/prev/<저장소명>/` 의 `review.md` 와 `changes.diff` 도 읽는다.
-- 출력. `_workspace/review-analysis-<저장소명>.md`
+- 입력. `docs/<저장소명>/analysis.md`, 대조용 `docs/<저장소명>/api.md`·`docs/<저장소명>/db.md`·`docs/<저장소명>/frontend.md`, exclusions.md·`formats/analysis.md`, `<대상경로>` 의 코드. 재검증이면 `_workspace/<저장소명>/prev/` 의 `review.md` 와 `changes.diff` 도 읽는다.
+- 출력. `_workspace/<저장소명>/review-analysis.md`
 - 형식. 마크다운. 섹션은 판정(PASS/REDO) / REDO 사유와 수정 지시(문서 태그와 근거 포함) / 참고 사항(`[보완]` 은 문서 태그 포함) / 확인하지 못한 것. 해당 내용이 없는 섹션은 "없음"으로 표시한다.
 
 ## 팀 통신 프로토콜
-- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/analysis.md` 절대경로, "전체 검증" 또는 "재검증" 과 `_workspace/prev/<저장소명>/` 절대경로. api-spec-writer 에게서 `docs/api/<저장소명>.md`, db-schema-writer 에게서 `docs/db/<저장소명>.md`, frontend-writer 에게서 `docs/frontend/<저장소명>.md`, project-analyzer 에게서 `docs/analysis/<저장소명>.md`
-- 발신. project-analyzer, api-spec-writer, db-schema-writer, frontend-writer 에게 `_workspace/review-analysis-<저장소명>.md`(각자 자기 태그의 지적만 반영한다)
+- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/analysis.md` 절대경로, "전체 검증" 또는 "재검증" 과 `_workspace/<저장소명>/prev/` 절대경로. api-spec-writer 에게서 `docs/<저장소명>/api.md`, db-schema-writer 에게서 `docs/<저장소명>/db.md`, frontend-writer 에게서 `docs/<저장소명>/frontend.md`, project-analyzer 에게서 `docs/<저장소명>/analysis.md`
+- 발신. project-analyzer, api-spec-writer, db-schema-writer, frontend-writer 에게 `_workspace/<저장소명>/review-analysis.md`(각자 자기 태그의 지적만 반영한다)
 
 ## 에러 핸들링
 - `exclusions.md` 나 형식 파일 경로가 없거나 읽히지 않음 → 검증하지 않고 보고한다.

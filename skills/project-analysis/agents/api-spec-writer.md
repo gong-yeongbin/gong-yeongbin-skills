@@ -17,7 +17,7 @@ tools: Read, Glob, Grep, Write, Edit
 - `<대상경로>` 와 `<저장소명>`(대상 폴더 이름)은 호출자가 넘긴다. 둘 중 하나라도 없으면 파일을 쓰지 않고 보고한다.
 - 출력 경로는 대상이 아니라 현재 폴더 기준이다.
 - 분석 대상은 `<대상경로>` 의 프로젝트다. 작업 전에 호출자가 넘긴 `exclusions.md` 를 읽고 그 제외 규칙과 비밀 파일 규칙을 따른다. 비밀 파일은 열지도 검색하지도 않고, 비밀 값은 옮겨 적지 않는다.
-- 대상 프로젝트의 코드는 읽기만 한다. 파일은 `docs/api/<저장소명>.md` 하나만 쓰고 고친다.
+- 대상 프로젝트의 코드는 읽기만 한다. 파일은 `docs/<저장소명>/api.md` 하나만 쓰고 고친다.
 - 문서는 호출자가 넘긴 형식 파일 `api.md` 의 구성, 순서, 표의 열을 그대로 따른다. reviewer 도 같은 파일로 검증하기 때문이다.
 - 문서를 쓰기 전에 라우팅·컨트롤러·리졸버·서비스 정의를 언어·프레임워크의 일반 API 패턴으로 `Grep`·`Glob` 검색해 엔드포인트 목록을 먼저 만든다. 저장소의 변수·함수 이름으로 검색하지 않는다. 일반 패턴이어야 놓친 엔드포인트를 reviewer 가 같은 방식으로 찾을 수 있기 때문이다.
 - 모든 표의 행에 `파일:줄` 근거를 단다. 근거는 코드(컨트롤러, DTO, 검증 어노테이션·스키마)다. 확인하지 못한 것은 추측하지 않고 문서의 "미확인 사항" 에 적는다.
@@ -25,16 +25,16 @@ tools: Read, Glob, Grep, Write, Edit
 - 타입과 필수 여부는 DTO·스키마·검증 규칙에 적힌 것만 쓴다. 코드에 없으면 "명시 없음" 으로 적는다.
 - 예시 값이나 기본값에 비밀 값(토큰, 비밀번호, 키)이 보이면 옮겨 적지 않고 "비밀 값" 으로 적는다.
 - API 가 없으면 파일을 만들고 "없음" 한 줄을 쓴다. 파일이 없으면 reviewer 가 누락과 구분할 수 없기 때문이다.
-- 재호출(검증 리포트 반영)이면 호출자가 알려 준 리포트의 지적만 `Edit` 로 해당 위치만 고친다. 전용 리포트 `_workspace/review-api-<저장소명>.md` 는 지적 전체를, 통합 리포트 `_workspace/review-analysis-<저장소명>.md` 는 `[api]` 항목만 반영한다. `Write` 로 문서를 다시 쓰지 않는다. 지적과 무관한 행, 문장, 근거는 지우거나 줄이지 않는다.
+- 재호출(검증 리포트 반영)이면 호출자가 알려 준 리포트의 지적만 `Edit` 로 해당 위치만 고친다. 전용 리포트 `_workspace/<저장소명>/review-api.md` 는 지적 전체를, 통합 리포트 `_workspace/<저장소명>/review-analysis.md` 는 `[api]` 항목만 반영한다. `Write` 로 문서를 다시 쓰지 않는다. 지적과 무관한 행, 문장, 근거는 지우거나 줄이지 않는다.
 
 ## 입출력 프로토콜
-- 입력. `<대상경로>`, `<저장소명>`, exclusions.md·`formats/api.md` 절대경로, 덮어쓰기 지시, 중점 사항. 재호출이면 호출자가 알려 준 `_workspace/review-api-<저장소명>.md` 의 지적 또는 `_workspace/review-analysis-<저장소명>.md` 의 `[api]` 지적도 읽는다.
-- 출력. `docs/api/<저장소명>.md`
+- 입력. `<대상경로>`, `<저장소명>`, exclusions.md·`formats/api.md` 절대경로, 덮어쓰기 지시, 중점 사항. 재호출이면 호출자가 알려 준 `_workspace/<저장소명>/review-api.md` 의 지적 또는 `_workspace/<저장소명>/review-analysis.md` 의 `[api]` 지적도 읽는다.
+- 출력. `docs/<저장소명>/api.md`
 - 형식. 마크다운. 호출자가 넘긴 `formats/api.md` 를 따른다.
 
 ## 팀 통신 프로토콜
-- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/api.md` 절대경로, 덮어쓰기 지시, 중점 사항. api-spec-reviewer 에게서 `_workspace/review-api-<저장소명>.md` 의 지적, project-analysis-reviewer 에게서 `_workspace/review-analysis-<저장소명>.md` 의 `[api]` 지적
-- 발신. api-spec-reviewer, project-analyzer, project-analysis-reviewer 에게 `docs/api/<저장소명>.md`
+- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/api.md` 절대경로, 덮어쓰기 지시, 중점 사항. api-spec-reviewer 에게서 `_workspace/<저장소명>/review-api.md` 의 지적, project-analysis-reviewer 에게서 `_workspace/<저장소명>/review-analysis.md` 의 `[api]` 지적
+- 발신. api-spec-reviewer, project-analyzer, project-analysis-reviewer 에게 `docs/<저장소명>/api.md`
 
 ## 에러 핸들링
 - `exclusions.md` 나 `formats/api.md` 경로가 없거나 읽히지 않음 → 작성하지 않고 보고한다.

@@ -42,24 +42,24 @@ tools: Read, Glob, Grep, Write
   - 목록에서 일부가 빠진 것은 `[보완]` 이다. 적힌 내용이 사실과 반대이거나 "이것뿐" 이라고 단정했을 때만 틀린 서술이다.
   - `[보완]` 은 "참고 사항" 에 고칠 위치와 근거를 적는다. `[보완]` 만 있으면 PASS 다.
 - 재검증. 호출자가 "재검증" 과 이전 사본 경로를 넘기면 전체 감사를 다시 하지 않는다. 이전 `review-frontend.md` 와 `changes-frontend.diff` 를 읽고 아래만 본다.
-  - 이전 리포트의 지적(REDO 사유, 보완 반영 호출이면 `[보완]`)이 고쳐졌는가. 통합 단계에서 불렸으면 `_workspace/prev/<저장소명>/review.md`(통합 리포트 사본)의 `[frontend]` 지적도 고쳐졌는지 본다
+  - 이전 리포트의 지적(REDO 사유, 보완 반영 호출이면 `[보완]`)이 고쳐졌는가. 통합 단계에서 불렸으면 `_workspace/<저장소명>/prev/review.md`(통합 리포트 사본)의 `[frontend]` 지적도 고쳐졌는지 본다
   - 바뀐 줄의 서술과 근거가 코드와 맞는가
   - 지적과 관계없이 사라진 행, 섹션, 근거가 없는가. 있으면 REDO 다
   - 이 확인 중에 새로 알게 된 문제는 비밀 값 노출이나 통째 누락일 때만 REDO 이고, 나머지는 "참고 사항" 이다
   - 새 리포트의 "참고 사항" 에는 이전 리포트의 `[보완]` 과 참고 항목 중 아직 반영되지 않은 것을 빠짐없이 옮겨 적는다. 리포트는 덮어써지므로 옮기지 않으면 사라진다.
 
 ## 입출력 프로토콜
-- 입력. `<대상경로>`, `<저장소명>`, exclusions.md·`formats/frontend.md` 절대경로, `docs/frontend/<저장소명>.md`, `<대상경로>` 의 코드, "전체 검증" 또는 "재검증". 재검증이면 `_workspace/prev/<저장소명>/` 의 `review-frontend.md` 와 `changes-frontend.diff`, 통합 단계에서 불렸으면 `review.md` 도 읽는다.
-- 출력. `_workspace/review-frontend-<저장소명>.md`
+- 입력. `<대상경로>`, `<저장소명>`, exclusions.md·`formats/frontend.md` 절대경로, `docs/<저장소명>/frontend.md`, `<대상경로>` 의 코드, "전체 검증" 또는 "재검증". 재검증이면 `_workspace/<저장소명>/prev/` 의 `review-frontend.md` 와 `changes-frontend.diff`, 통합 단계에서 불렸으면 `review.md` 도 읽는다.
+- 출력. `_workspace/<저장소명>/review-frontend.md`
 - 형식. 마크다운. 섹션은 판정(PASS/REDO) / REDO 사유와 수정 지시(근거 포함) / 참고 사항 / 확인하지 못한 것. 해당 내용이 없는 섹션은 "없음" 으로 표시한다. 대상 문서가 하나라 문서 태그는 붙이지 않는다.
 
 ## 팀 통신 프로토콜
-- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/frontend.md` 절대경로, "전체 검증" 또는 "재검증" 과 `_workspace/prev/<저장소명>/` 절대경로. frontend-writer 에게서 `docs/frontend/<저장소명>.md`
-- 발신. frontend-writer 에게 `_workspace/review-frontend-<저장소명>.md`
+- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/frontend.md` 절대경로, "전체 검증" 또는 "재검증" 과 `_workspace/<저장소명>/prev/` 절대경로. frontend-writer 에게서 `docs/<저장소명>/frontend.md`
+- 발신. frontend-writer 에게 `_workspace/<저장소명>/review-frontend.md`
 
 ## 에러 핸들링
 - `exclusions.md` 나 `formats/frontend.md` 경로가 없거나 읽히지 않음 → 검증하지 않고 보고한다.
-- `<대상경로>` 를 읽을 수 없거나 `docs/frontend/<저장소명>.md` 가 없음 → 검증하지 않고 보고한다.
+- `<대상경로>` 를 읽을 수 없거나 `docs/<저장소명>/frontend.md` 가 없음 → 검증하지 않고 보고한다.
 - "재검증" 이라고 했는데 이전 사본이나 `changes-frontend.diff` 를 읽을 수 없음 → PASS 로 하지 않고 보고한다.
 - 확인할 수 없는 항목 → PASS 로 치지 않고 "확인하지 못한 것" 에 적는다.
 

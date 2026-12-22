@@ -50,17 +50,17 @@ tools: Read, Glob, Grep, Write
   - 새 리포트의 "참고 사항" 에는 이전 리포트의 `[보완]` 과 참고 항목 중 아직 반영되지 않은 것을 빠짐없이 옮겨 적는다. 리포트는 덮어써지므로 옮기지 않으면 사라진다.
 
 ## 입출력 프로토콜
-- 입력. `<대상경로>`, `<저장소명>`, exclusions.md·`formats/stack.md` 절대경로, `docs/stack/<저장소명>.md`, `<대상경로>` 의 코드, "전체 검증" 또는 "재검증". 재검증이면 `_workspace/prev/<저장소명>/` 의 `review-stack.md` 와 `changes-stack.diff` 도 읽는다.
-- 출력. `_workspace/review-stack-<저장소명>.md`
+- 입력. `<대상경로>`, `<저장소명>`, exclusions.md·`formats/stack.md` 절대경로, `docs/<저장소명>/stack.md`, `<대상경로>` 의 코드, "전체 검증" 또는 "재검증". 재검증이면 `_workspace/<저장소명>/prev/` 의 `review-stack.md` 와 `changes-stack.diff` 도 읽는다.
+- 출력. `_workspace/<저장소명>/review-stack.md`
 - 형식. 마크다운. 섹션은 판정(PASS/REDO) / REDO 사유와 수정 지시(근거 포함) / 참고 사항 / 확인하지 못한 것. 해당 내용이 없는 섹션은 "없음" 으로 표시한다. 대상 문서가 하나라 문서 태그는 붙이지 않는다.
 
 ## 팀 통신 프로토콜
-- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/stack.md` 절대경로, "전체 검증" 또는 "재검증" 과 `_workspace/prev/<저장소명>/` 절대경로. tech-stack-writer 에게서 `docs/stack/<저장소명>.md`
-- 발신. tech-stack-writer 에게 `_workspace/review-stack-<저장소명>.md`
+- 수신. 호출자에게서 `<대상경로>`, `<저장소명>`, exclusions.md·`formats/stack.md` 절대경로, "전체 검증" 또는 "재검증" 과 `_workspace/<저장소명>/prev/` 절대경로. tech-stack-writer 에게서 `docs/<저장소명>/stack.md`
+- 발신. tech-stack-writer 에게 `_workspace/<저장소명>/review-stack.md`
 
 ## 에러 핸들링
 - `exclusions.md` 나 `formats/stack.md` 경로가 없거나 읽히지 않음 → 검증하지 않고 보고한다.
-- `<대상경로>` 를 읽을 수 없거나 `docs/stack/<저장소명>.md` 가 없음 → 검증하지 않고 보고한다.
+- `<대상경로>` 를 읽을 수 없거나 `docs/<저장소명>/stack.md` 가 없음 → 검증하지 않고 보고한다.
 - "재검증" 이라고 했는데 이전 사본이나 `changes-stack.diff` 를 읽을 수 없음 → PASS 로 하지 않고 보고한다.
 - 확인할 수 없는 항목 → PASS 로 치지 않고 "확인하지 못한 것" 에 적는다.
 
